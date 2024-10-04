@@ -45,3 +45,17 @@ An argument assigns a value to a particular name:
 instance_type = "t2.micro"
 ```
 The identifier before the equals sign is the argument name, and the expression after the equals sign is the argument's value. Here, `instance_type` is special argument for `aws_instance` resource type.
+
+---
+### VARIABLES
+Variable is a container that holds some value. <br>
+**1. Defining Variables**
+We define variables in the `variables.tf` file using `variable` block. <br>
+*Variable Declaration*
+```
+variable "ami_id" {
+  type           =  string
+  default        =  "ami-09c813fb71547fc4f"
+  description    =  "This is the AMI ID of devops-practice which is RHEL-9"
+}
+```
