@@ -14,8 +14,32 @@ variable "instance_type" {
 Here, we have the variable `instance_type`. The valid options are: "t3.micro", "t3.medium", "t3.small". So in order to restrict the input I'm adding the validation block which contains the condition and the error message to display in case somebody tries to use an invalid value for the variable.
 
 ---
+## 2. VARIABLE SIZE VALIDATION
+User has to pass two public subnet cidrs mandatorily. So, we write condition using validation funtion with length function.
+```
+variable "public_subnet_cidrs" {
+  type = list(any)
+  validation {
+    condition     = length(var.public_subnet_cidrs) == 2
+    error_message = "Please provide 2 valid public subnet CIDR"
+  }
+}
+```
 
+---
+## 3. Select a Range of Elements from a List
+`slice` function extracts some consecutive elements from within a list. <br>
 
+**Syntax**
+```
+slice(list, startindex, endindex)
+```
+*startindex* is inclusive, while *endindex* is exclusive. This function returns an error if either index is outside the bounds of valid indices for the given list. <br>
 
-
-
+**Example**
+```
+slice(data.aws_availability_zones.available.names, 0, 2)
+```
+Here, it will select first two availability zones.
+ 
+---
