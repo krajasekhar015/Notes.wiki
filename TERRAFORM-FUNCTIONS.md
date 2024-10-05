@@ -1,4 +1,4 @@
-## 1. VARIABLE VALIDATION LIST
+## 1. Variable Validation List
 Input validation has been possible directly via the input variables. In order to restrict an input variable to a list of possible choices you can now do the following:
 ```
 variable "instance_type" {
@@ -14,7 +14,7 @@ variable "instance_type" {
 Here, we have the variable `instance_type`. The valid options are: "t3.micro", "t3.medium", "t3.small". So in order to restrict the input I'm adding the validation block which contains the condition and the error message to display in case somebody tries to use an invalid value for the variable.
 
 ---
-## 2. VARIABLE SIZE VALIDATION
+## 2. Variable Size Validation
 User has to pass two public subnet cidrs mandatorily. So, we write condition using validation funtion with length function.
 ```
 variable "public_subnet_cidrs" {
