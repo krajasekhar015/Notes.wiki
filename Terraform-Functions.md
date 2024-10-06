@@ -43,3 +43,17 @@ slice(data.aws_availability_zones.available.names, 0, 2)
 Here, it will select first two availability zones.
  
 ---
+## 4. Convert List to StringList 
+`join` function converts list to stringlist 
+```
+value = join(",", my_list)
+```
+
+---
+## 5. Convert Stringlist to List
+`split` function converts stringlist to list
+```
+value = split(",", my_list)
+```
+
+---
