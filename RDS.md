@@ -50,7 +50,29 @@ Database will be created in RDS but not in EC2 instances.
 23. maintenance window -> No preference 
 24. click on database 
 
-> If any changes in modules, we have to inititiate with upgrade and it takes the new features after updating the modules --> terraform init -upgrade 
+> If any changes in modules, we have to inititiate with upgrade `terraform init -upgrade` and it takes the new features after updating the modules  
+
+Now we are going to create the same process with terraform by using RDS open source module 
+* we connect to database through bastion server
+
+Here our domain `mysql.daws81s.online` points to `end point of database` in RDS
+
+we will get `connectivity end-point` after creation of database 
+* Our Domain: `mysql-dev.daws81s.fun`
+* Connectivity end-point: <br>
+`expense.cbuo0qgwc8jq.us-east-1.rds.amazonaws.com` (for dev environment) <br>
+`expense.cbuo0qgwc8jq.us-east-1.rds.amazonaws.com` (for prod environment) 
+
+> whenever we are in cloud, no one creates database in Ec2 instance, we will create and use in RDS service 
+
+<b>snapshot/backup <br>
+* Whenever we destroy database, it will take a final snapshot (backup) and will be attached to VPC
+* Since snapshot is getting attached to vpc, we cannot remove vpc
+> In general, we won't remove vpc in companies. For practice purpose we are removing.
+* So, `skip_final_snapshot = true` should be specified so that it won't take final snapshot of database
+
+> <b>Interview Question </b> <br>
+Whenever interviewer asks about RDS, we shouldn't say that database will be created in ec2 instances. We need to say, we have dedicated RDS where we have automatic enabled monitoring, automatic storage enabled, automatic snapshots are also enabled and auto-minor version upgrade enabled.
 
 
 
