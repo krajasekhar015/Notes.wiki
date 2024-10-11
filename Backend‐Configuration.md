@@ -29,12 +29,12 @@ We connect to all the instances using ansible and run the playbook
     * ansible-pull 
 * Stop the instance 
 * Take AMI and delete instance
-* Create Target Group and Launch Template
-* Auto-scaling
-    * Launch Template
-    * Target Group as Input
-* Auto-scaling Policy
-* ALB Rules
+* Create Launch Template (We provide AMI, Network, SG etc.,)
+* Create Target Group
+* Create Auto-scaling group using launch template and place them in target group
+    * Here, launch template is the input for auto-scaling 
+* Create Auto-scaling Policy
+* Create ALB Rules
 
 R53 --> ALB --> Listener(80,443) --> Rule(host based routing) --> target group --> Instance
 
