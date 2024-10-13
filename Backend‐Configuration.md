@@ -65,4 +65,32 @@ Here, second approach is a zero downtime
 * When a new version is come up then slowly we have to update the auto-scaling 
 * Whenever we get the new instances, launch template gets update and if launch template gets updated then it refresh the auto-scaling
 
+## Amazon Certificate Manager (ACM)
+Frontend is public and we use port_no.443 which is a secured port. For secured ports we should have certificates (https/SSL/TLS)
+
+* https - hypertext transfer protocol secure 
+* SSL -> secure socket layer 
+* TLS -> transport layer security 
+
+For certificate we need domain mandatorily 
+
+For publishing certifications some companies are there. They will check the authorization of your domain 
+* We have to ask Certificate Provider for certificates and they will validate our domain 
+* After completion of validation they will provide certificate 
+
+We have amazon certificate manager in AWS which is one of the certificate provider
+
+**Manual Steps to get certificate**
+1. Go to AWS and search for Aws certificate manager 
+2. Request certificate 
+3. Click on `request a public certificate` 
+4. Click on next 
+5. Fully qualified domain name -> `*.daws81s.online` we can also add another name of this certificate as `expense.app-dev.daws81s.online`
+6. `Validation method` -> DNS validation 
+7. `Key algorithm` -> RSA 2048 
+8. Click on request 
+9. Click view certificate 
+10. Click on `Create records in route53` 
+11. Create records 
+
 
