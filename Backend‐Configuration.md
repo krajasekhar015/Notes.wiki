@@ -1,4 +1,4 @@
-There are two approaches to create backend.
+* There are two approaches to create backend.
 
 ## First Approach
 
@@ -29,8 +29,8 @@ We connect to all the instances using ansible and run the playbook
     * ansible-pull 
 * Stop the instance 
 * Take AMI and delete instance
-* Create Launch Template (We provide AMI, Network, SG etc.,)
 * Create Target Group
+* Create Launch Template (We provide AMI, Network, SG etc.,)
 * Create Auto-scaling group using launch template and place them in target group
     * Here, launch template is the input for auto-scaling 
 * Create Auto-scaling Policy
