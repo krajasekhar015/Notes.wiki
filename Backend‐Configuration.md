@@ -48,4 +48,21 @@ R53 --> ALB --> Listener(80,443) --> Rule(host based routing) --> target group -
 
 To check the health status of the instance, use the command `curl -I localhost:8080/health`
 
+---
+## Rolling Update
+suppose 4 instances are running and in this 50% of instances should be in up (in 4 instances, 2 instances must be up) 
+
+When new version has to come and then we have two options 
+
+1. stop all the backend services in all instances and update the application using ansible 
+2. create one new instance using new version, once this is up, delete one old instance 
+      * create second instance and delete one more old instance
+      *	create third instance and delete one more old instance
+      * create fourth instance and delete one more old instance
+Here, second approach is a zero downtime 
+
+* If launch template is changed which indicates we got a new version 
+* When a new version is come up then slowly we have to update the auto-scaling 
+* Whenever we get the new instances, launch template gets update and if launch template gets updated then it refresh the auto-scaling
+
 
